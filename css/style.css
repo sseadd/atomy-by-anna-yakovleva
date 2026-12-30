@@ -815,6 +815,8 @@ body {
   max-width: 72px;
   color: var(--ts);
   transition: color .3s;
+  cursor: pointer;
+  user-select: none;
 }
 
 .price-switch-label.active {
@@ -829,6 +831,16 @@ body {
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform .15s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.price-switch-track:active {
+  transform: scale(.94);
+}
+
+.price-switch-track:focus-visible {
+  outline: 2px solid var(--ab);
+  outline-offset: 3px;
 }
 
 .price-switch-thumb {
@@ -915,6 +927,12 @@ body {
   font-size: 18px;
   font-weight: 700;
   color: var(--tp);
+  transition: color .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Режим «После регистрации»: цена плавно уходит в фирменный голубой */
+html.price-after .price-tag .price-current {
+  color: var(--ab);
 }
 
 .price-tag .price-old {
@@ -1088,6 +1106,11 @@ body {
   color: var(--ts);
   font-size: 12px;
   white-space: nowrap;
+  transition: color .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+html.price-after .cart-item-price {
+  color: var(--ab);
 }
 
 .cart-item-remove {
@@ -2708,6 +2731,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reg-tag.main {
     animation: none;
+  }
+
+  .price-tag .price-current,
+  .cart-item-price,
+  .price-switch-thumb {
+    transition: none;
+  }
+
+  .price-switch-track {
+    transition: none;
+  }
+
+  .price-switch-track:active {
+    transform: none;
   }
 }
 

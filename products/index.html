@@ -63,7 +63,7 @@
 
 		<div class="price-switch" id="priceSwitch">
 			<div class="price-switch-label active" id="priceLabelBefore" data-i18n="price_switch_before">До регистрации</div>
-			<div class="price-switch-track" id="priceSwitchTrack">
+			<div class="price-switch-track" id="priceSwitchTrack" role="switch" aria-checked="false" aria-label="После регистрации" tabindex="0">
 				<div class="price-switch-thumb"></div>
 			</div>
 			<div class="price-switch-label" id="priceLabelAfter" data-i18n="price_switch_after">После регистрации</div>
@@ -236,6 +236,7 @@
 				list.forEach(p => {
 				const card = document.createElement('div');
 				card.className = 'product-card reveal visible';
+				card.dataset.id = p.id;
 				const price = priceMode === 'before' ? p.price_before : p.price_after;
 				const inCart = cart.includes(p.id);
 				card.innerHTML =
@@ -263,6 +264,7 @@
 				document.getElementById('notFullBtn').textContent = d.not_full_catalog_btn;
 				document.getElementById('priceLabelBefore').textContent = d.price_switch_before;
 				document.getElementById('priceLabelAfter').textContent = d.price_switch_after;
+				document.getElementById('priceSwitchTrack').setAttribute('aria-label', d.price_switch_after);
 				document.getElementById('cartTitle').textContent = d.cart_title;
 				document.getElementById('cartTotalLabel').textContent = d.cart_total;
 				document.getElementById('cartCheckoutBtn').textContent = d.cart_checkout;
@@ -301,6 +303,7 @@
 				total += price;
 				const row = document.createElement('div');
 				row.className = 'cart-item';
+				row.dataset.id = p.id;
 				row.innerHTML =
 				'<img src="' + p.image + '" alt="' + p.name + '">' +
 				'<span class="cart-item-name">' + formatName(p.name) + '</span>' +
@@ -324,13 +327,59 @@
 
 				/* Свитч цен "до/после регистрации" — вертикальный на десктопе, горизонтальный на телефоне (см. CSS) */
 				const priceSwitchEl = document.getElementById('priceSwitch');
-				document.getElementById('priceSwitchTrack').addEventListener('click', () => {
-				priceMode = priceMode === 'before' ? 'after' : 'before';
-				priceSwitchEl.classList.toggle('after', priceMode === 'after');
-				document.getElementById('priceLabelBefore').classList.toggle('active', priceMode === 'before');
-				document.getElementById('priceLabelAfter').classList.toggle('active', priceMode === 'after');
-				renderProductsContent(currentLang);
+				const priceSwitchTrackEl = document.getElementById('priceSwitchTrack');
+				const priceLabelBeforeEl = document.getElementById('priceLabelBefore');
+				const priceLabelAfterEl = document.getElementById('priceLabelAfter');
+
+				/* Пересчитываем цены на месте, без перерисовки карточек:
+				так цвет цены плавно перетекает через CSS-переход, а не появляется сразу. */
+				function updatePrices(lang) {
+				if (!productsData || !productsData[lang]) return;
+				const byId = {};
+				productsData[lang].products.forEach(p => { byId[p.id] = p; });
+
+				document.querySelectorAll('#productsGrid .product-card').forEach(card => {
+				const p = byId[card.dataset.id];
+				if (!p) return;
+				const el = card.querySelector('.price-current');
+				if (el) el.textContent = formatPrice(priceMode === 'before' ? p.price_before : p.price_after);
 				});
+
+				let total = 0;
+				document.querySelectorAll('#cartItems .cart-item').forEach(row => {
+				const p = byId[row.dataset.id];
+				if (!p) return;
+				const price = priceMode === 'before' ? p.price_before : p.price_after;
+				total += price;
+				const el = row.querySelector('.cart-item-price');
+				if (el) el.textContent = formatPrice(price);
+				});
+				document.getElementById('cartTotalValue').textContent = formatPrice(total);
+				}
+
+				function setPriceMode(mode) {
+				if (mode !== 'before' && mode !== 'after') return;
+				if (priceMode === mode) return;
+				priceMode = mode;
+				const isAfter = priceMode === 'after';
+				priceSwitchEl.classList.toggle('after', isAfter);
+				/* класс на <html> включает голубой цвет цены через CSS-переход */
+				document.documentElement.classList.toggle('price-after', isAfter);
+				priceLabelBeforeEl.classList.toggle('active', !isAfter);
+				priceLabelAfterEl.classList.toggle('active', isAfter);
+				priceSwitchTrackEl.setAttribute('aria-checked', isAfter ? 'true' : 'false');
+				updatePrices(currentLang);
+				}
+
+				priceSwitchTrackEl.addEventListener('click', () => setPriceMode(priceMode === 'before' ? 'after' : 'before'));
+				priceSwitchTrackEl.addEventListener('keydown', (e) => {
+				if (e.key === ' ' || e.key === 'Enter') {
+				e.preventDefault();
+				setPriceMode(priceMode === 'before' ? 'after' : 'before');
+				}
+				});
+				priceLabelBeforeEl.addEventListener('click', () => setPriceMode('before'));
+				priceLabelAfterEl.addEventListener('click', () => setPriceMode('after'));
 
 				fetch('/js/products-data.json')
 				.then(res => res.json())
