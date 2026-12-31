@@ -118,6 +118,8 @@ body {
   letter-spacing: 1px;
   text-decoration: none;
   color: var(--tp);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .logo span {
