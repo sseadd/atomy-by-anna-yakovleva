@@ -569,12 +569,15 @@ body {
 }
 
 .team-card {
+  display: block;
   background: rgba(255, 255, 255, .1);
   backdrop-filter: blur(10px);
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .15);
   transition: var(--tr);
+  text-decoration: none;
+  color: inherit;
 }
 
 .team-card:hover {
@@ -613,11 +616,14 @@ body {
 }
 
 .event-card {
+  display: block;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, .06);
   transition: var(--tr);
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .event-card:hover {
@@ -683,6 +689,8 @@ body {
   transition: var(--tr);
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
 }
 
 .product-card:hover {
