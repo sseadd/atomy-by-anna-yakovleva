@@ -2171,6 +2171,18 @@ html.price-after .cart-item-price {
     font-size: 36px;
   }
 
+  /* На телефонах длинная русская подпись и перенесённые кнопки не должны пересекаться:
+     поднимаем подсказку о скролле компактнее и ниже */
+  .scroll-indicator {
+    bottom: 20px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .scroll-indicator::after {
+    height: 28px;
+  }
+
   .section-header {
     margin-bottom: 48px;
   }
