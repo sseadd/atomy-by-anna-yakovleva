@@ -335,7 +335,7 @@
 			<div class="footer-inner">
 				<div class="footer-top">
 					<div class="footer-brand-block">
-						<div class="footer-brand">ATOMY <span>by Anna Yakovleva</span></div>
+						<a href="/" class="footer-brand">ATOMY <span>by Anna Yakovleva</span></a>
 					</div>
 					<nav class="footer-nav">
 						<a href="#about" data-i18n="footer_about">Обо мне</a>
@@ -468,12 +468,18 @@
 				const supportBubble = document.getElementById('supportBubble');
 				const supportTrigger = document.getElementById('supportTrigger');
 				const contactSection = document.getElementById('contact');
+				const footerEl = document.querySelector('.footer');
 				let supportShown = false;
 
+				function footerInView() {
+				if (!footerEl) return false;
+				const r = footerEl.getBoundingClientRect();
+				return r.top < window.innerHeight && r.bottom > 0;
+				}
 				function showSupport() {
 				if (!supportShown) {
 				supportTrigger.classList.add('visible');
-				supportBubble.classList.add('show');
+				if (!footerInView()) supportBubble.classList.add('show');
 				supportShown = true;
 				}
 				}
@@ -487,6 +493,15 @@
 				entries.forEach(entry => { if (entry.isIntersecting) showSupport(); });
 				}, { threshold: 0 });
 				if (contactSection) contactObserver.observe(contactSection);
+
+				/* Когда в кадре появляется футер, сворачиваем пузырь поддержки,
+				чтобы он не перекрывал телефон и соцсети; кнопка «?» остаётся */
+				if (footerEl) {
+				const footerObserver = new IntersectionObserver((entries) => {
+				entries.forEach(entry => { if (entry.isIntersecting) hideBubble(); });
+				}, { threshold: 0 });
+				footerObserver.observe(footerEl);
+				}
 
 				supportTrigger.addEventListener('click', () => supportBubble.classList.toggle('show'));
 				document.getElementById('supportYes').addEventListener('click', () => { window.location.href = '/faq/'; });

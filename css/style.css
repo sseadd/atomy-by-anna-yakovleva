@@ -1572,9 +1572,14 @@ html.price-after .cart-item-price {
 }
 
 .footer-brand {
+  display: inline-block;
   font-size: 18px;
   font-weight: 700;
   color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .footer-brand span {
@@ -1678,6 +1683,8 @@ html.price-after .cart-item-price {
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  /* скрытый пузырь не должен перехватывать клики по футеру и другим элементам */
+  pointer-events: none;
 }
 
 .support-bubble {
