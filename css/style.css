@@ -1146,6 +1146,13 @@ html.price-after .cart-item-price {
   padding: 12px;
 }
 
+/* Пока корзина пуста, «Оформить» неактивна: и по клику, и по клавиатуре */
+.cart-checkout.disabled {
+  opacity: .45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
 .cart-clear {
   background: none;
   border: none;
@@ -1153,6 +1160,11 @@ html.price-after .cart-item-price {
   font-size: 12px;
   cursor: pointer;
   align-self: center;
+}
+
+.cart-clear:disabled {
+  opacity: .4;
+  cursor: default;
 }
 
 .faq-cta {

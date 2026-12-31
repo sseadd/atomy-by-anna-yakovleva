@@ -94,8 +94,8 @@
 					<span id="cartTotalLabel">Итого</span>
 					<strong id="cartTotalValue">0 ₽</strong>
 				</div>
-				<a href="/#contact" class="btn btn-primary cart-checkout" id="cartCheckoutBtn">Оформить</a>
-				<button class="cart-clear" id="cartClearBtn">Очистить</button>
+				<a href="/#contact" class="btn btn-primary cart-checkout disabled" id="cartCheckoutBtn" aria-disabled="true" tabindex="-1">Оформить</a>
+				<button class="cart-clear" id="cartClearBtn" disabled aria-disabled="true">Очистить</button>
 			</div>
 		</div>
 
@@ -284,6 +284,15 @@
 				badge.textContent = cart.length;
 				badge.classList.toggle('hidden', cart.length === 0);
 
+				const isEmpty = cart.length === 0;
+				const checkoutBtn = document.getElementById('cartCheckoutBtn');
+				checkoutBtn.classList.toggle('disabled', isEmpty);
+				checkoutBtn.setAttribute('aria-disabled', isEmpty ? 'true' : 'false');
+				checkoutBtn.tabIndex = isEmpty ? -1 : 0;
+				const clearBtn = document.getElementById('cartClearBtn');
+				clearBtn.disabled = isEmpty;
+				clearBtn.setAttribute('aria-disabled', isEmpty ? 'true' : 'false');
+
 				if (!productsData) return;
 				const d = productsData[currentLang];
 				const itemsEl = document.getElementById('cartItems');
@@ -318,6 +327,9 @@
 
 				document.getElementById('cartTrigger').addEventListener('click', () => {
 				document.getElementById('cartPanel').classList.toggle('open');
+				});
+				document.getElementById('cartCheckoutBtn').addEventListener('click', (e) => {
+				if (cart.length === 0) e.preventDefault();
 				});
 				document.getElementById('cartClearBtn').addEventListener('click', () => {
 				cart = [];
