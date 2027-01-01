@@ -19,8 +19,8 @@
 		<meta property="og:image:height" content="630">
 		<meta property="og:image:alt" content="Продукция Atomy: HemoHim, уход за кожей, зубная паста">
 		<meta name="twitter:card" content="summary_large_image">
-		<link rel="icon" type="image/png" href="/favicon.png?v=2">
-		<link rel="apple-touch-icon" href="/favicon.png?v=2">
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="/css/style.css">
@@ -239,8 +239,10 @@
 				card.dataset.id = p.id;
 				const price = priceMode === 'before' ? p.price_before : p.price_after;
 				const inCart = cart.includes(p.id);
+				const imgBase = p.image.replace(/\.webp$/, '');
+				const imgSrcset = imgBase + '-480.webp 480w, ' + imgBase + '-720.webp 720w, ' + p.image + ' 960w';
 				card.innerHTML =
-				'<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+				'<img src="' + imgBase + '-480.webp" srcset="' + imgSrcset + '" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1024px) calc(50vw - 84px), (max-width: 1248px) calc(25vw - 78px), 234px" alt="' + p.name + '" loading="lazy" decoding="async">' +
 				'<div class="product-card-name">' + formatName(p.name) + '</div>' +
 				'<div class="product-card-desc">' + p.desc + '</div>' +
 				'<div class="price-tag"><span class="price-current">' + formatPrice(price) + '</span></div>' +
@@ -314,7 +316,7 @@
 				row.className = 'cart-item';
 				row.dataset.id = p.id;
 				row.innerHTML =
-				'<img src="' + p.image + '" alt="' + p.name + '">' +
+				'<img src="' + p.image.replace(/\.webp$/, '-480.webp') + '" alt="' + p.name + '" width="36" height="36" loading="lazy">' +
 				'<span class="cart-item-name">' + formatName(p.name) + '</span>' +
 				'<span class="cart-item-price">' + formatPrice(price) + '</span>' +
 				'<button class="cart-item-remove" aria-label="remove">×</button>';
