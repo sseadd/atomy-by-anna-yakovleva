@@ -71,8 +71,79 @@
 
 		<section class="section" style="padding-top: 0">
 			<div class="section-inner">
-				<div class="faq-topics" id="productTopics"></div>
-				<div class="products-grid" id="productsGrid"></div>
+				<div class="faq-topics" id="productTopics">
+					<span class="skeleton-pill" aria-hidden="true" style="width: 84px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 118px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 96px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 128px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 102px"></span>
+				</div>
+				<div class="products-grid" id="productsGrid" aria-busy="true">
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+					<div class="skeleton-card" aria-hidden="true">
+						<div class="skeleton-block skeleton-img"></div>
+						<div class="skeleton-block skeleton-title"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-1"></div>
+						<div class="skeleton-block skeleton-line skeleton-line-2"></div>
+						<div class="skeleton-block skeleton-price"></div>
+						<div class="skeleton-actions"><div class="skeleton-block skeleton-btn"></div><div class="skeleton-block skeleton-btn"></div></div>
+					</div>
+				</div>
 
 				<div class="faq-cta">
 					<h3 id="notFullTitle">Это не весь ассортимент</h3>
@@ -210,7 +281,7 @@
 				return m[1] + ' <span class="nowrap-tail">' + m[2].trim() + '</span>';
 				}
 
-				function renderProductsContent(lang) {
+				function renderProductsContent(lang, animateIn) {
 				if (!productsData || !productsData[lang]) return;
 				const d = productsData[lang];
 
@@ -231,18 +302,20 @@
 
 				const gridEl = document.getElementById('productsGrid');
 				gridEl.innerHTML = '';
+				gridEl.removeAttribute('aria-busy');
 				const list = activeProductCategory === 'all' ? d.products : d.products.filter(p => p.category === activeProductCategory);
 
-				list.forEach(p => {
+				list.forEach((p, index) => {
 				const card = document.createElement('div');
-				card.className = 'product-card reveal visible';
+				card.className = 'product-card reveal visible' + (animateIn ? ' card-enter' : '');
 				card.dataset.id = p.id;
 				const price = priceMode === 'before' ? p.price_before : p.price_after;
 				const inCart = cart.includes(p.id);
 				const imgBase = p.image.replace(/\.webp$/, '');
 				const imgSrcset = imgBase + '-480.webp 480w, ' + imgBase + '-720.webp 720w, ' + p.image + ' 960w';
+				const isFirstScreen = index < 4;
 				card.innerHTML =
-				'<img src="' + imgBase + '-480.webp" srcset="' + imgSrcset + '" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1024px) calc(50vw - 84px), (max-width: 1248px) calc(25vw - 78px), 234px" alt="' + p.name + '" loading="lazy" decoding="async">' +
+				'<img class="img-fade" src="' + imgBase + '-480.webp" srcset="' + imgSrcset + '" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1024px) calc(50vw - 84px), (max-width: 1248px) calc(25vw - 78px), 234px" alt="' + p.name + '" loading="' + (isFirstScreen ? 'eager' : 'lazy') + '"' + (isFirstScreen ? ' fetchpriority="high"' : '') + ' decoding="async">' +
 				'<div class="product-card-name">' + formatName(p.name) + '</div>' +
 				'<div class="product-card-desc">' + p.desc + '</div>' +
 				'<div class="price-tag"><span class="price-current">' + formatPrice(price) + '</span></div>' +
@@ -250,6 +323,14 @@
 				'<button class="btn-add-cart' + (inCart ? ' in-cart' : '') + '" data-id="' + p.id + '">' + (inCart ? d.in_cart : d.add_to_cart) + '</button>' +
 				'<button class="btn-buy-now">' + d.buy_now + '</button>' +
 				'</div>';
+				/* Фото проявляется после загрузки: пока его нет, виден нейтральный фон карточки */
+				const cardImg = card.querySelector('img');
+				const markImgLoaded = () => cardImg.classList.add('is-loaded');
+				if (cardImg.complete && cardImg.naturalWidth > 0) markImgLoaded();
+				else {
+				cardImg.addEventListener('load', markImgLoaded, { once: true });
+				cardImg.addEventListener('error', markImgLoaded, { once: true });
+				}
 				card.querySelector('.btn-add-cart').addEventListener('click', (e) => {
 				e.stopPropagation();
 				toggleCart(p.id);
@@ -397,8 +478,13 @@
 
 				fetch('/js/products-data.json')
 				.then(res => res.json())
-				.then(data => { productsData = data; renderProductsContent(currentLang); })
-				.catch(err => console.error('Не удалось загрузить товары:', err));
+				.then(data => { productsData = data; renderProductsContent(currentLang, true); })
+				.catch(err => {
+				console.error('Не удалось загрузить товары:', err);
+				document.getElementById('productsGrid').innerHTML = '';
+				document.getElementById('productsGrid').removeAttribute('aria-busy');
+				document.getElementById('productTopics').innerHTML = '';
+				});
 
 				const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 				const mobileNav = document.getElementById('mobileNav');
