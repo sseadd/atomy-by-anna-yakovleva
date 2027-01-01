@@ -73,7 +73,7 @@
 		<div class="reg-choose">
 			<figure class="reg-shot reveal">
 				<div class="reg-shot-frame">
-					<img src="/assets/atomy-registration-screen.webp" alt="Экран регистрации на сайте Atomy" width="977" height="730" loading="lazy">
+					<img class="media-skel" src="/assets/atomy-registration-screen.webp" alt="Экран регистрации на сайте Atomy" width="977" height="730" loading="lazy">
 					<div class="reg-tag" style="top: 52.6%"><b>1</b><span data-i18n="tag_1">Для покупок</span></div>
 					<div class="reg-tag main" style="top: 69.3%"><b>2</b><span data-i18n="tag_2">Для бизнеса</span></div>
 					<div class="reg-tag" style="top: 86%"><b>3</b><span data-i18n="tag_3">Другие страны</span></div>
@@ -200,6 +200,20 @@
 				.then(res => res.json())
 				.then(data => { translations = data; applyTranslations(currentLang); })
 				.catch(err => console.error('Не удалось загрузить переводы:', err));
+
+				/* Пока скриншот регистрации грузится, на его месте пульсирует заглушка, а метки скрыты */
+				document.querySelectorAll('img.media-skel').forEach(img => {
+				const markLoaded = () => {
+				img.classList.add('is-loaded');
+				const frame = img.closest('.reg-shot-frame');
+				if (frame) frame.classList.add('is-loaded');
+				};
+				if (img.complete) markLoaded();
+				else {
+				img.addEventListener('load', markLoaded, { once: true });
+				img.addEventListener('error', markLoaded, { once: true });
+				}
+				});
 
 				document.getElementById('langSwitch').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));
 				document.getElementById('langSwitchMobile').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));

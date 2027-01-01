@@ -118,7 +118,7 @@
 			<div class="section-inner">
 				<div class="tsoy-layout">
 					<div class="tsoy-photo reveal">
-						<img src="/assets/yuri-tsoy-cutout.webp" alt="Юрий Цой" loading="lazy">
+						<img class="media-skel" src="/assets/yuri-tsoy-cutout.webp" alt="Юрий Цой" width="670" height="791" loading="lazy">
 					</div>
 					<div class="tsoy-content reveal">
 						<div class="section-label" data-i18n="tsoy_kicker">История руководителя центра Балхай</div>
@@ -195,15 +195,15 @@
 
 		<div class="photo-gallery-3">
 			<figure class="reveal">
-				<img src="/assets/iremel-climb.webp" alt="Восхождение на гору Иремель" loading="lazy">
+				<img class="media-skel" src="/assets/iremel-climb.webp" alt="Восхождение на гору Иремель" loading="lazy">
 				<figcaption data-i18n="inaction_1_caption">Командное восхождение на гору Иремель</figcaption>
 			</figure>
 			<figure class="reveal">
-				<img src="/assets/team-big-group.webp" alt="Открытие офиса Атоми Балхай" loading="lazy">
+				<img class="media-skel" src="/assets/team-big-group.webp" alt="Открытие офиса Атоми Балхай" loading="lazy">
 				<figcaption data-i18n="inaction_2_caption">Открытие офиса Атоми Балхай</figcaption>
 			</figure>
 			<figure class="reveal">
-				<img src="/assets/training-seminar.webp" alt="День здоровья и красоты" loading="lazy">
+				<img class="media-skel" src="/assets/training-seminar.webp" alt="День здоровья и красоты" loading="lazy">
 				<figcaption data-i18n="inaction_3_caption">День здоровья и красоты</figcaption>
 			</figure>
 		</div>
@@ -266,6 +266,20 @@
 				.then(res => res.json())
 				.then(data => { translations = data; applyTranslations(currentLang); })
 				.catch(err => console.error('Не удалось загрузить переводы:', err));
+
+				/* Пока фото грузится, на его месте пульсирует заглушка */
+				document.querySelectorAll('img.media-skel').forEach(img => {
+				const markLoaded = () => {
+				img.classList.add('is-loaded');
+				const frame = img.closest('.reg-shot-frame');
+				if (frame) frame.classList.add('is-loaded');
+				};
+				if (img.complete) markLoaded();
+				else {
+				img.addEventListener('load', markLoaded, { once: true });
+				img.addEventListener('error', markLoaded, { once: true });
+				}
+				});
 
 				document.getElementById('langSwitch').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));
 				document.getElementById('langSwitchMobile').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));

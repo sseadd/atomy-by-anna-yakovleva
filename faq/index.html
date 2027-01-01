@@ -62,8 +62,25 @@
 
 		<section class="section" style="padding-top: 0">
 			<div class="section-inner">
-				<div class="faq-topics" id="faqTopics"></div>
-				<div class="faq-list" id="faqList"></div>
+				<div class="faq-topics" id="faqTopics">
+					<span class="skeleton-pill" aria-hidden="true" style="width: 58px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 112px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 92px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 124px"></span>
+					<span class="skeleton-pill" aria-hidden="true" style="width: 100px"></span>
+				</div>
+				<div class="faq-list" id="faqList" aria-busy="true">
+					<div class="skeleton-block skeleton-faq-heading" aria-hidden="true"></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 64%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 78%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 56%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 72%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 60%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-block skeleton-faq-heading" style="margin-top: 40px" aria-hidden="true"></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 70%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 54%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+					<div class="skeleton-faq-item" aria-hidden="true"><span class="skeleton-block skeleton-faq-line" style="width: 66%"></span><span class="skeleton-block skeleton-faq-icon"></span></div>
+				</div>
 				<div class="faq-cta">
 					<h3 id="faqCtaTitle">Всё ещё остались вопросы?</h3>
 					<p id="faqCtaText">Пишите мне — отвечу лично и разберём именно вашу ситуацию.</p>
@@ -130,7 +147,7 @@
 				let faqData = null;
 				let activeCategory = 'all';
 
-				function renderFaqContent(lang) {
+				function renderFaqContent(lang, animateIn) {
 				if (!faqData || !faqData[lang]) return;
 				const d = faqData[lang];
 
@@ -151,6 +168,8 @@
 
 				const listEl = document.getElementById('faqList');
 				listEl.innerHTML = '';
+				listEl.removeAttribute('aria-busy');
+				if (animateIn) listEl.classList.add('fade-in');
 
 				function appendQuestion(item) {
 				const wrap = document.createElement('div');
@@ -184,8 +203,14 @@
 
 				fetch('/js/faq-data.json')
 				.then(res => res.json())
-				.then(data => { faqData = data; renderFaqContent(currentLang); })
-				.catch(err => console.error('Не удалось загрузить вопросы FAQ:', err));
+				.then(data => { faqData = data; renderFaqContent(currentLang, true); })
+				.catch(err => {
+				console.error('Не удалось загрузить вопросы FAQ:', err);
+				document.getElementById('faqTopics').innerHTML = '';
+				const listEl = document.getElementById('faqList');
+				listEl.innerHTML = '';
+				listEl.removeAttribute('aria-busy');
+				});
 
 				document.getElementById('langSwitch').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));
 				document.getElementById('langSwitchMobile').addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));

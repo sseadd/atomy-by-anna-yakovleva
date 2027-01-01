@@ -812,7 +812,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .skeleton-pill,
-  .skeleton-card .skeleton-block {
+  .skeleton-block {
     animation: skeletonPulse 1.5s ease-in-out infinite;
   }
 
@@ -2505,6 +2505,7 @@ html.price-after .cart-item-price {
 
 .tsoy-photo img {
   width: 100%;
+  height: auto;
   display: block;
   filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .3));
 }
@@ -2927,5 +2928,83 @@ html.price-after .cart-item-price {
 
   .reg-option {
     padding: 18px;
+  }
+}
+
+/* ---------- Скелетоны внутренних страниц ---------- */
+
+/* Пульсирующая заглушка на месте фото, пока оно грузится */
+img.media-skel {
+  background-color: #eef0f3;
+}
+
+img.media-skel.is-loaded {
+  background-color: var(--bl);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  img.media-skel:not(.is-loaded) {
+    animation: skeletonPulse 1.5s ease-in-out infinite;
+  }
+}
+
+/* Вырезанный портрет Юрия Цоя лежит на голубом фоне секции — заглушка полупрозрачная, но заметная */
+.tsoy-photo img.media-skel {
+  background-color: rgba(255, 255, 255, .22);
+  border-radius: 16px;
+}
+
+.tsoy-photo img.media-skel.is-loaded {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* Пока скриншот регистрации не загрузился, подписи-метки на нём не висят в пустоте */
+.reg-shot-frame .reg-tag {
+  transition: opacity .25s ease;
+}
+
+.reg-shot-frame:not(.is-loaded) .reg-tag {
+  opacity: 0;
+}
+
+/* Скелетон списка FAQ: заголовок категории + строки вопросов */
+.skeleton-faq-heading {
+  height: 12px;
+  width: 140px;
+  margin: 0 0 18px;
+  border-radius: 6px;
+}
+
+.skeleton-faq-item {
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skeleton-faq-line {
+  height: 16px;
+  border-radius: 8px;
+}
+
+.skeleton-faq-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  flex: 0 0 24px;
+}
+
+/* Плавное появление списка FAQ после скелетона */
+@keyframes contentFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list.fade-in {
+    animation: contentFade .25s ease;
   }
 }
